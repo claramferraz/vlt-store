@@ -9,7 +9,7 @@ css.textContent=`#filtros .sub{flex-basis:100%;display:flex;justify-content:cent
 document.head.appendChild(css);
 const ABAS=["Tudo","Vestidos","Partes de cima","Partes de baixo","Semijoias"];
 const SUBS=["Todos","Festa","Casual"];
-const foto=id=>`https://images.unsplash.com/photo-${id}?w=600&h=800&fit=crop&q=70&auto=format`;
+const foto=id=>id.includes("/")?id:`https://images.unsplash.com/photo-${id}?w=600&h=800&fit=crop&q=70&auto=format`;
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const tipo=p=>p.cat==="Vestidos"?`Vestido ${p.sub==="Festa"?"de festa":"casual"}`:p.cat;
 let aba="Tudo",sub="Todos";
