@@ -1,5 +1,5 @@
 /* Visual da vitrine: cabeçalho com ícones, banner, categorias em círculos e grade larga. Mantém o logo, as cores e as fontes da VLT. */
-@import url(https://cdn.jsdelivr.net/npm/@fontsource/josefin-sans@5/200.css);@import url(https://cdn.jsdelivr.net/npm/@fontsource/josefin-sans@5/300.css);body>header{border-top:4px solid var(--ouro);background:#fff}
+@import url(https://cdn.jsdelivr.net/npm/@fontsource/josefin-sans@5/200.css);@import url(https://cdn.jsdelivr.net/npm/@fontsource/josefin-sans@5/300.css);@import url(https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/300.css);@import url(https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/400.css);@import url(https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/600.css);body>header{border-top:4px solid var(--ouro);background:#fff}
 body>header>.w{max-width:1440px;height:auto;min-height:100px;padding:10px 36px;display:grid;grid-template-columns:auto 1fr auto;gap:28px}
 body>header nav,body>header .acoes{display:none}
 body>header .logo{font-size:54px}body>header .logo small{font-size:13px}
@@ -69,4 +69,4 @@ section{scroll-margin-top:120px}
  .cats a{width:96px;flex:0 0 96px;font-size:13px}.cats img{width:88px;height:88px}
 }
 @media(max-width:700px){.grade{grid-template-columns:1fr 1fr;gap:24px 10px}}
-@media(prefers-reduced-motion:reduce){.slides{transition:none}}h1,h2,.pv h3,.selo{font-family:"Josefin Sans",Jost,sans-serif!important;font-weight:200!important;font-style:normal!important;text-transform:uppercase;letter-spacing:.1em;line-height:1.15}h2{font-size:30px}#colecao h2{font-size:clamp(24px,2.6vw,34px)}.txt .t{font-size:clamp(32px,4.4vw,58px);letter-spacing:.08em}#pnome{font-size:clamp(22px,2.2vw,30px)!important;font-weight:300!important;line-height:1.25}.pv h3,dialog h2,aside h2,#mp h2{font-size:24px!important;font-weight:300!important}.selo{letter-spacing:.25em}
+@media(prefers-reduced-motion:reduce){.slides{transition:none}}body,body *{font-family:Figtree,Jost,sans-serif!important}.logo,.logo *{font-family:Jost,sans-serif!important}h1,h2,.pv h3,.selo{font-family:"Josefin Sans",Jost,sans-serif!important;font-weight:200!important;font-style:normal!important;text-transform:uppercase;letter-spacing:.1em;line-height:1.15}h2{font-size:30px}#colecao h2{font-size:clamp(24px,2.6vw,34px)}.txt .t{font-size:clamp(32px,4.4vw,58px);letter-spacing:.08em}#pnome{font-size:clamp(22px,2.2vw,30px)!important;font-weight:300!important;line-height:1.25}.pv h3,dialog h2,aside h2,#mp h2{font-size:24px!important;font-weight:300!important}.selo{letter-spacing:.25em}
