@@ -307,7 +307,7 @@ if(SUPABASE_URL&&SUPABASE_KEY){
       sessao(s);
       if(ev==="PASSWORD_RECOVERY"){tela("nova");if(!$("conta").open)$("conta").showModal()}
     });
-    if($("conta").open)tela(usuario?"logado":modo);
+    if($("conta").open)tela(usuario?"logado":modo);const q=new URLSearchParams(location.search),th=q.get("token_hash"),tp=q.get("type");if(th&&tp){history.replaceState(null,"",location.pathname);sb.auth.verifyOtp({token_hash:th,type:tp}).then(({error})=>{tela(error?"entrar":tp==="recovery"?"nova":"logado");avisar(error?"Este link expirou ou já foi usado. Entre ou peça um novo.":tp==="recovery"?"Escolha sua nova senha.":"Cadastro confirmado. Bem-vinda!");if(!$("conta").open)$("conta").showModal()})}
   };
   document.head.appendChild(sc);
 }
