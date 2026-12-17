@@ -32,7 +32,7 @@ new MutationObserver(espelho).observe(document.querySelector("body>header"),{sub
 
 // Título, busca e destaque da categoria escolhida
 const tit=$("colecao").querySelector("h2"),qb=$("qbusca"),norm=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-let escolha="Tudo";
+let escolha="Tudo";addEventListener("DOMContentLoaded",()=>{if(document.querySelector("#grade .card"))mostrar(escolha)});
 const base=window.mostrar;
 window.mostrar=function(e){if(e)escolha=String(e);base(e);ajustar()};
 function ajustar(){
