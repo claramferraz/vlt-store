@@ -1,0 +1,10 @@
+/* Página Meus pedidos */
+#mp{padding:48px 0;min-height:70vh}#mp h2{text-align:left;margin:12px 0}
+.pd{background:#fff;border:1px solid var(--areia);padding:20px;margin:16px 0}
+.pd header{position:static;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border:0;background:none}
+.st{align-self:flex-start;white-space:nowrap;font-size:13px;padding:3px 10px;border-radius:20px;background:var(--areia)}.st.ok{background:#dcebdc}.st.ruim{background:#f3dada}
+.passos{display:flex;margin:18px 0 6px;list-style:none}.passos li{flex:1;font-size:12px;text-align:center;color:var(--mudo);position:relative;padding-top:18px}
+.passos li:before{content:"";position:absolute;top:0;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--areia)}
+.passos li.feito{color:var(--ink)}.passos li.feito:before{background:var(--ouro)}
+.pd small{color:var(--mudo)}.pd ul{margin:8px 0 0 18px;font-size:14px}.rastreio{margin-top:10px;font-size:14px}
+#mpentrar,#mpatualizar{margin:8px 8px 0 0}@media(max-width:700px){#bmp{padding:12px 10px;font-size:13px}.acoes{gap:4px}.acoes button{padding:12px 10px;font-size:13px}}
