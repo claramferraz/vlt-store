@@ -119,7 +119,7 @@ dialog form button,#csair{width:100%;margin-top:16px}
   <div id="itens"></div>
   <form id="compra">
     <label>CEP<input id="cep" inputmode="numeric" autocomplete="postal-code" required></label>
-    <button type="button" class="sec" id="calc">Calcular frete</button>
+    <button type="button" class="sec" id="calc">Calcular frete</button><p id="smsg" role="status"></p>
     <label>Opção de envio<select id="frete" required></select></label>
     <label>Nome de quem recebe<input id="nome" required></label>
     <label>Rua<input id="rua" required></label>
@@ -129,7 +129,7 @@ dialog form button,#csair{width:100%;margin-top:16px}
     <label>Cidade<input id="cidade" required></label>
     <label>UF<input id="uf" maxlength="2" required></label>
     <p id="total"></p>
-    <p id="smsg" role="status"></p>
+    
     <button id="pagar">Pagar com Mercado Pago</button>
   </form>
 </aside>
