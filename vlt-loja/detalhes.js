@@ -30,9 +30,9 @@ function etapa(){pts.forEach((x,k)=>x.className=k===passo?"on":"");$("pant").hid
  else if(passo===1){P.innerHTML=`<h3>Como você prefere o caimento?</h3><div class="op">${["Mais justo","Regular","Mais solto"].map(o=>`<button type="button" aria-pressed="${o===caim}">${o}</button>`).join("")}</div>`;
   P.querySelectorAll(".op button").forEach(b=>b.onclick=()=>{caim=b.textContent;P.querySelectorAll(".op button").forEach(x=>x.setAttribute("aria-pressed",x===b));bt.disabled=false});
   bt.disabled=!caim;bt.textContent="Ver resultado"}
- else{const s=sugerir();P.innerHTML=`<h3>Seu tamanho ideal</h3><p class="pres"><b>${s}</b></p><p>Para a peça <strong id="pnm"></strong>, com caimento ${caim.toLowerCase()}, sugerimos o tamanho ${s}.</p>
-  <p class="pnota">É uma estimativa feita com altura e peso. Na dúvida, fale com uma consultora em "Tem na loja?".</p>`;
-  $("pnm").textContent=peca().nome;bt.disabled=false;bt.textContent="Escolher "+s}}
+ else{const s=sugerir();P.innerHTML=`<h3>Seu tamanho ideal</h3><div class="escala">${["P","M","G"].map(t=>`<span class="${t===s?"ok":""}${peca().tam.includes(t)?"":" nao"}">${t}${t===s?"<small>ideal</small>":""}</span>`).join("")}</div><div class="chips"><span>${alt} cm</span><span>${peso} kg</span><span>${caim}</span></div>
+  <p class="pnota rnota">Estimativa por altura e peso</p>`;
+  bt.disabled=false;bt.textContent="Escolher "+s}}
 $("pprox").onclick=()=>{if(passo<2){passo++;etapa()}else{escolher(sugerir());ver(0)}};
 $("pant").onclick=()=>{passo=Math.max(0,passo-1);etapa()};
 $("pideal").onclick=()=>{passo=0;etapa();ver(1);$("palt").focus({preventScroll:true})};
