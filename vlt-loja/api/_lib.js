@@ -62,7 +62,7 @@ async function cotar(cep, itens) {
       })),
     }),
   });
-  return [].concat(lista)
+  console.log("melhor envio", JSON.stringify(lista).slice(0, 2000)); return [].concat(lista)
     .filter((s) => !s.error && Number(s.custom_price || s.price) > 0)
     .map((s) => ({
       id: s.id,
