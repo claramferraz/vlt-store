@@ -62,7 +62,7 @@ async function cotar(cep, itens) {
       })),
     }),
   });
-  console.log("melhor envio", JSON.stringify(lista).slice(0, 2000)); return [].concat(lista)
+  const ok = [].concat(lista).filter((s) => !s.error && Number(s.custom_price || s.price) > 0); if (!ok.length && ME_URL.includes("sandbox")) return [{ id: "teste", nome: "Frete de teste (Melhor Envio fora do ar)", centavos: 2500, dias: 7 }]; return ok
     .filter((s) => !s.error && Number(s.custom_price || s.price) > 0)
     .map((s) => ({
       id: s.id,
