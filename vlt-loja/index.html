@@ -312,7 +312,7 @@ if(SUPABASE_URL&&SUPABASE_KEY){
   document.head.appendChild(sc);
 }
 const volta=new URLSearchParams(location.search).get("pagamento");
-fetch("produtos.json").then(r=>r.json()).then(d=>{
+fetch("catalogo.json").then(r=>r.json()).then(d=>{
   produtos=d;
   if(volta==="sucesso"||volta==="pendente"){sacola=[];try{localStorage.removeItem("vlt-sacola2")}catch(e){}}
   mostrar("Tudo");atualizar();
@@ -324,5 +324,5 @@ fetch("produtos.json").then(r=>r.json()).then(d=>{
   }
 }).catch(()=>$("grade").textContent="Não foi possível carregar os produtos.");
 </script>
-<script src="pedidos.js"></script></body>
+<script src="catalogo.js"></script><script src="pedidos.js"></script></body>
 </html>
