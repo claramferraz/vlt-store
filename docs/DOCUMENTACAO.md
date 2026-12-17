@@ -52,7 +52,7 @@ Todas as rotas aceitam só `POST` com JSON. Erros voltam como `{"erro": "mensage
 | `/api/pedido` | `{itens, endereco, freteId}` + cabeçalho `Authorization: Bearer <token da sessão>` | `{url}` do pagamento | 401 sem login; 400 dados inválidos ou frete recalculado diferente |
 | `/api/webhook` | aviso do Mercado Pago (`type=payment`, `data.id`) | 200 | 502 se o Mercado Pago não encontrar o pagamento |
 
-Regras: no máximo 20 itens por sacola e 10 unidades por item. Preços vêm sempre de `produtos.json` no servidor, nunca do navegador.
+Regras: no máximo 20 itens por sacola e 10 unidades por item. Preços vêm sempre de `catalogo.json` no servidor, nunca do navegador.
 
 Se o Melhor Envio de testes recusar todas as transportadoras, `/api/frete` devolve uma opção fixa "Frete de teste (Melhor Envio fora do ar)" de R$ 25,00. Isso só acontece enquanto o endereço do Melhor Envio for o de sandbox.
 
