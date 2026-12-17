@@ -1,0 +1,134 @@
+[
+ {
+  "id": "v-festa",
+  "nome": "Vestido longo de festa",
+  "cat": "Festa",
+  "preco": 38900,
+  "peso": 0.6,
+  "largura": 25,
+  "altura": 6,
+  "comprimento": 30,
+  "tam": [
+   "P",
+   "M",
+   "G"
+  ],
+  "cor": "#7d8fa8",
+  "foto": ""
+ },
+ {
+  "id": "v-drapeado",
+  "nome": "Vestido midi drapeado",
+  "cat": "Festa",
+  "preco": 32900,
+  "peso": 0.5,
+  "largura": 25,
+  "altura": 6,
+  "comprimento": 30,
+  "tam": [
+   "P",
+   "M",
+   "G"
+  ],
+  "cor": "#a9545a",
+  "foto": ""
+ },
+ {
+  "id": "v-fluido",
+  "nome": "Vestido longo fluido",
+  "cat": "Festa",
+  "preco": 35900,
+  "peso": 0.6,
+  "largura": 25,
+  "altura": 6,
+  "comprimento": 30,
+  "tam": [
+   "P",
+   "M",
+   "G"
+  ],
+  "cor": "#7fa595",
+  "foto": ""
+ },
+ {
+  "id": "v-casual",
+  "nome": "Vestido casual midi",
+  "cat": "Casual",
+  "preco": 21900,
+  "peso": 0.4,
+  "largura": 25,
+  "altura": 6,
+  "comprimento": 30,
+  "tam": [
+   "P",
+   "M",
+   "G"
+  ],
+  "cor": "#d9c486",
+  "foto": ""
+ },
+ {
+  "id": "b-assim",
+  "nome": "Blusa assimétrica",
+  "cat": "Casual",
+  "preco": 13900,
+  "peso": 0.3,
+  "largura": 25,
+  "altura": 6,
+  "comprimento": 30,
+  "tam": [
+   "P",
+   "M",
+   "G"
+  ],
+  "cor": "#c3b7a6",
+  "foto": ""
+ },
+ {
+  "id": "b-renda",
+  "nome": "Blusa de renda",
+  "cat": "Casual",
+  "preco": 15900,
+  "peso": 0.3,
+  "largura": 25,
+  "altura": 6,
+  "comprimento": 30,
+  "tam": [
+   "P",
+   "M",
+   "G"
+  ],
+  "cor": "#b99b86",
+  "foto": ""
+ },
+ {
+  "id": "brincos",
+  "nome": "Brincos dourados",
+  "cat": "Semijoias",
+  "preco": 8900,
+  "peso": 0.1,
+  "largura": 11,
+  "altura": 4,
+  "comprimento": 16,
+  "tam": [
+   "Único"
+  ],
+  "cor": "#b8955a",
+  "foto": ""
+ },
+ {
+  "id": "colar",
+  "nome": "Colar delicado",
+  "cat": "Semijoias",
+  "preco": 9900,
+  "peso": 0.1,
+  "largura": 11,
+  "altura": 4,
+  "comprimento": 16,
+  "tam": [
+   "Único"
+  ],
+  "cor": "#8d7a66",
+  "foto": ""
+ }
+]
