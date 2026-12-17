@@ -1,5 +1,5 @@
 // Código compartilhado pelas funções. As chaves secretas ficam nas variáveis de ambiente da Vercel.
-const produtos = require("../produtos.json");
+const produtos = require("../catalogo.json");
 
 const SUPABASE_URL = "https://ibsttooewdncuthyypmx.supabase.co";
 const SUPABASE_PUBLICA = "sb_publishable_EZswIcLlYlzCQ2U2EXNOgg_znpQnPPZ";
