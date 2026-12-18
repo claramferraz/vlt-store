@@ -24,7 +24,7 @@ const subtotal=()=>sacola.reduce((t,s)=>t+(produto(s.id)?.preco||0),0);
 function faixa(){const sub=subtotal(),f=$("fgratis");
  if(!sacola.length){f.innerHTML="";return}
  const falta=FRETE_GRATIS-sub,pct=Math.min(100,Math.round(sub/FRETE_GRATIS*100));
- f.innerHTML=(falta>0?`Faltam <b>${reais(falta)}</b> para o frete grátis`:"<b>Você ganhou frete grátis</b> na opção mais barata")+`<div class="barra" aria-hidden="true"><i style="width:${pct}%"></i></div>`}
+ f.innerHTML=(falta>0?`Faltam <b>${reais(falta)}</b> para o frete grátis`:"<b>Você ganhou frete grátis</b>")+`<div class="barra" aria-hidden="true"><i style="width:${pct}%"></i></div>`}
 
 window.total=function(){
  const sub=subtotal(),desc=ehPix()?sacola.reduce((t,s)=>{const p=produto(s.id);return p?t+p.preco-precoPix(p.preco):t},0):0;
