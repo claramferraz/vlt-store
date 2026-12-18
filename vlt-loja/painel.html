@@ -197,12 +197,18 @@ function desenhar(){
  const t=el("table");t.innerHTML="<thead><tr><th>Pedido</th><th>Cliente</th><th>Peças</th><th>Pagamento</th><th>Entrega</th><th>Rastreio</th><th>Ações</th></tr></thead>";
  const tb=el("tbody");lista.forEach(p=>tb.append(linha(p)));t.append(tb);main.append(t)}
 
+// Enviado, pronto para retirar e entregue só depois do pagamento aprovado (o banco também confere)
+const SO_PAGO=["pronto para retirar","enviado","entregue"];
 function seletorEntrega(p){const s=el("select");s.setAttribute("aria-label","Entrega do pedido "+cod(p));
- ENVIO.filter(v=>naLoja(p)?v!=="enviado":v!=="pronto para retirar").forEach(v=>{const o=el("option",null,naLoja(p)&&v==="entregue"?"Retirado":v[0].toUpperCase()+v.slice(1));o.value=v;s.append(o)});s.value=p.envio_status;return s}
-async function salvar(p,s,r,msg,bt){bt.disabled=true;msg.textContent="Salvando...";
+ ENVIO.filter(v=>naLoja(p)?v!=="enviado":v!=="pronto para retirar").forEach(v=>{const bloq=p.status!=="pago"&&SO_PAGO.includes(v)&&v!==p.envio_status;
+  const o=el("option",null,(naLoja(p)&&v==="entregue"?"Retirado":v[0].toUpperCase()+v.slice(1))+(bloq?" (após o pagamento)":""));o.value=v;o.disabled=bloq;s.append(o)});s.value=p.envio_status;
+ if(p.status!=="pago")s.title="Enviado, pronto para retirar e entregue ficam liberados quando o pagamento for aprovado.";return s}
+async function salvar(p,s,r,msg,bt){
+ if(p.status!=="pago"&&SO_PAGO.includes(s.value)&&s.value!==p.envio_status){msg.style.color="#8a2f22";msg.textContent="Só depois do pagamento aprovado.";return false}
+ bt.disabled=true;msg.textContent="Salvando...";
  const {data,error}=await sb.from("pedidos").update({envio_status:s.value,rastreio:r.value.trim()||null}).eq("id",p.id).select("id");
  bt.disabled=false;const ok=!error&&data?.length;msg.style.color=ok?"#1f5a35":"#8a2f22";
- msg.textContent=ok?"Salvo. A cliente já vê em Meus pedidos.":"Não foi possível salvar.";
+ msg.textContent=ok?"Salvo. A cliente já vê em Meus pedidos.":error&&/pagamento/i.test(error.message)?"Só depois do pagamento aprovado.":"Não foi possível salvar.";
  if(ok){p.envio_status=s.value;p.rastreio=r.value.trim()||null}return ok}
 
 function linha(p){
