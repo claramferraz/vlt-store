@@ -19,6 +19,9 @@ module.exports = L.rota(async (req, res) => {
     entrega[c] = String(endereco[c] || "").trim().slice(0, 120);
     if (!entrega[c]) throw new L.Erro(400, "Preencha o endereço completo.");
   }
+  // Celular com DDD, para a loja avisar sobre o pedido pelo WhatsApp
+  entrega.telefone = String(endereco.telefone || "").replace(/\D/g, "").replace(/^55(?=\d{10,11}$)/, "");
+  if (!/^\d{10,11}$/.test(entrega.telefone)) throw new L.Erro(400, "Informe um celular com DDD.");
   const frete = (await L.cotar(cep, lista)).find((f) => String(f.id) === String(freteId));
   if (!frete) throw new L.Erro(400, "Calcule o frete novamente.");
   // Pix: 5% de desconto nas peças (o frete não entra no desconto)
