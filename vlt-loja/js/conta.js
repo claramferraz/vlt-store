@@ -19,7 +19,7 @@ const css=el("style");css.textContent=`
 #md .g2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
 #md label{display:block;margin-bottom:14px;font-size:14px}#md input{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid var(--areia);background:#fff;font-size:15px;margin-top:6px}#md input:focus{border-color:var(--ink);outline:none}
 #md .msgd{font-size:14px;margin:10px 0 0;min-height:20px}#md .msgd.ok{color:#2f6b45}#md .msgd.erro{color:#9a3a2e}
-#md .dica{font-size:13px;color:var(--mudo);margin:-4px 0 12px}
+#md .dica,#cform .dica{font-size:13px;color:var(--mudo);margin:-4px 0 12px}
 @media(max-width:600px){#md .g2,#cform .ccep{grid-template-columns:1fr}}`;
 document.head.append(css);
 
@@ -36,8 +36,10 @@ const aceite=$("caceite").closest("label");
 const bloco=document.createDocumentFragment();
 const lab=(id,txt,req,ac,mode,tipo)=>{const l=el("label");l.dataset.m="criar";l.append(txt);if(req)l.append(obr());const i=el("input");i.id=id;if(ac)i.autocomplete=ac;if(mode)i.inputMode=mode;if(tipo)i.type=tipo;if(req)i.setAttribute("aria-required","true");l.append(i);return l};
 const sub=el("p","csub","Endereço de entrega");sub.dataset.m="criar";
-const tel=lab("ctel","Celular com DDD (WhatsApp)",1,"tel","tel","tel");
-bloco.append(tel,sub);
+const tel=lab("ctel","Celular com DDD do estado (WhatsApp)",1,"tel","tel","tel");
+tel.querySelector("input").placeholder="(81) 99999-9999";tel.querySelector("input").setAttribute("aria-describedby","cteldica");
+const telDica=el("p","dica","O DDD é o código de 2 números do seu estado, por exemplo 81 em Pernambuco.");telDica.id="cteldica";telDica.dataset.m="criar";
+bloco.append(tel,telDica,sub);
 const camposCad={};
 CAMPOS.forEach(([k,t,req,ac,mode])=>{const l=lab("c"+k,t,req,ac,mode);camposCad[k]=l.querySelector("input");bloco.append(l)});
 aceite.before(bloco);
@@ -45,7 +47,7 @@ camposCad.uf.maxLength=2;
 mascaras(camposCad.cep,$("ctel"),camposCad);
 
 const lerCad=()=>({telefone:so($("ctel").value),endereco:Object.fromEntries(CAMPOS.map(([k])=>[k,k==="cep"?so(camposCad[k].value):camposCad[k].value.trim()]))});
-function faltando(d){const f=[];if(d.telefone.length<10||d.telefone.length>11)f.push("celular com DDD");
+function faltando(d){const f=[];if(d.telefone.length<10||d.telefone.length>11)f.push("celular com DDD do estado");
  CAMPOS.forEach(([k,t,req])=>{if(req&&!d.endereco[k])f.push(["CEP","UF"].includes(t)?t:t.toLowerCase())});if(d.endereco.cep&&d.endereco.cep.length!==8)f.push("CEP com 8 números");return f}
 let extra=null;
 // Confere os campos novos antes do envio do index.html (fase de captura)
@@ -65,7 +67,8 @@ sec.innerHTML=`<div class="w"><a href="#colecao">← Voltar à loja</a><h2>Minha
 <form id="mdform" novalidate hidden>
  <fieldset><legend>Dados pessoais</legend>
   <label>Nome<span class="obr" aria-hidden="true"> *</span><input id="mdnome" autocomplete="name" required></label>
-  <label>Celular com DDD (WhatsApp)<span class="obr" aria-hidden="true"> *</span><input id="mdtel" type="tel" inputmode="tel" autocomplete="tel" required></label>
+  <label>Celular com DDD do estado (WhatsApp)<span class="obr" aria-hidden="true"> *</span><input id="mdtel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(81) 99999-9999" aria-describedby="mdteldica" required></label>
+  <p class="dica" id="mdteldica">O DDD é o código de 2 números do seu estado, por exemplo 81 em Pernambuco.</p>
  </fieldset>
  <fieldset><legend>Endereço de entrega</legend><div class="g2" id="mdend"></div></fieldset>
  <button id="mdsalvar">Salvar alterações</button><p class="msgd" id="mdok" role="status"></p>
