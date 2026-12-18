@@ -46,7 +46,33 @@ module.exports = L.rota(async (req, res) => {
     }),
   });
 
-  // 4. Cria o pagamento no Mercado Pago (cartão e Pix são digitados lá, não no site)
+  // 4a. Pix: gera o código Pix (copia e cola e QR Code) direto no site
+  if (pix === true) {
+    try {
+      const pg = await L.chamar("https://api.mercadopago.com/v1/payments", {
+        method: "POST",
+        headers: { Authorization: "Bearer " + token, "Content-Type": "application/json", "X-Idempotency-Key": pedido.id },
+        body: JSON.stringify({
+          transaction_amount: total / 100,
+          description: "Pedido VLT Store " + pedido.id.slice(0, 4).toUpperCase(),
+          payment_method_id: "pix",
+          external_reference: pedido.id,
+          notification_url: site + "/api/webhook?source_news=webhooks",
+          payer: { email: usuario.email, first_name: entrega.nome.split(" ")[0] },
+        }),
+      });
+      const t = (pg.point_of_interaction || {}).transaction_data || {};
+      if (t.qr_code) {
+        return res.status(200).json({
+          pix: { codigo: t.qr_code, qr: t.qr_code_base64 || "", link: t.ticket_url || "", valor: total, pedido: pedido.id, expira: pg.date_of_expiration || null },
+        });
+      }
+    } catch (e) {
+      console.error("Pix direto falhou, usando a página do Mercado Pago", e.message);
+    }
+  }
+
+  // 4b. Cartão (ou Pix pela página do Mercado Pago, se o código não pôde ser gerado aqui)
   const pref = await L.chamar("https://api.mercadopago.com/checkout/preferences", {
     method: "POST",
     headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
