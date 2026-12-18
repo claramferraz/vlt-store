@@ -46,7 +46,7 @@ mascaras(camposCad.cep,$("ctel"),camposCad);
 
 const lerCad=()=>({telefone:so($("ctel").value),endereco:Object.fromEntries(CAMPOS.map(([k])=>[k,k==="cep"?so(camposCad[k].value):camposCad[k].value.trim()]))});
 function faltando(d){const f=[];if(d.telefone.length<10||d.telefone.length>11)f.push("celular com DDD");
- CAMPOS.forEach(([k,t,req])=>{if(req&&!d.endereco[k])f.push(t.length<=3?t:t.toLowerCase())});if(d.endereco.cep&&d.endereco.cep.length!==8)f.push("CEP com 8 números");return f}
+ CAMPOS.forEach(([k,t,req])=>{if(req&&!d.endereco[k])f.push(["CEP","UF"].includes(t)?t:t.toLowerCase())});if(d.endereco.cep&&d.endereco.cep.length!==8)f.push("CEP com 8 números");return f}
 let extra=null;
 // Confere os campos novos antes do envio do index.html (fase de captura)
 $("cform").addEventListener("submit",e=>{if(typeof modo==="undefined"||modo!=="criar")return;
