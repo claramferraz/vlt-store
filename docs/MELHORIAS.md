@@ -47,3 +47,13 @@ Somado ao que já existia (etiquetas, parcelas, tamanhos, tamanho ideal, tabela 
 ## Banco de dados
 
 `vlt-loja/supabase-melhorias.sql` cria a tabela `equipe`, a função `e_equipe()`, as regras do painel e a tabela `avaliacoes`. Já aplicado no projeto do Supabase.
+
+## Painel da loja: melhorias rápidas
+
+- **Ficha do pedido:** clique no número do pedido (ou em "Ver ficha"). Mostra peças com foto e tamanho, cliente e celular, entrega ou retirada, valores, mensagens prontas para o WhatsApp e o histórico. O botão "Imprimir lista de separação" imprime só as peças, a cliente e a entrega.
+- **Celular na compra:** a sacola pede o celular com DDD (obrigatório, conferido no servidor). As mensagens do painel abrem direto na conversa da cliente.
+- **Retirada na loja:** novo status "Pronto para retirar" e "Retirado". A cliente vê em Meus pedidos um código de retirada (os 6 últimos caracteres do pedido); a equipe confere o mesmo código na ficha.
+- **Aviso de pedido novo:** a cada 30 segundos o painel procura pedidos pagos novos, toca um som, mostra um aviso e destaca a linha. "Ativar aviso de pedido novo" liga também a notificação do navegador.
+- **Busca, período e planilha:** busca por número, cliente, peça, cidade ou rastreio; filtro de datas; "Baixar planilha" gera um CSV (abre no Excel e no Google Planilhas) com os pedidos filtrados.
+- **Histórico:** cada mudança de pagamento, entrega ou rastreio fica registrada com data e autor (tabela `pedidos_historico`, só a equipe lê).
+- Banco: `vlt-loja/supabase-painel2.sql`, já aplicado.
