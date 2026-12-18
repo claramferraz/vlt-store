@@ -199,6 +199,12 @@ function desenhar(){
 
 // Enviado, pronto para retirar e entregue só depois do pagamento aprovado (o banco também confere)
 const SO_PAGO=["pronto para retirar","enviado","entregue"];
+// Rastreio: não precisa na retirada; indisponível quando o pedido é cancelado
+function ligaRastreio(p,s,r,ph){const atual=()=>{const canc=s.value==="cancelado";
+  if(canc&&!r.disabled)r.dataset.antes=r.value;
+  if(canc){r.value="";r.placeholder="Indisponível (cancelado)"}else{if(r.dataset.antes!=null){r.value=r.dataset.antes;delete r.dataset.antes}r.placeholder=naLoja(p)?"Não precisa":ph}
+  r.disabled=naLoja(p)||canc;r.title=canc?"Pedido cancelado não tem código de rastreio.":""};
+ s.addEventListener("change",atual);atual()}
 function seletorEntrega(p){const s=el("select");s.setAttribute("aria-label","Entrega do pedido "+cod(p));
  ENVIO.filter(v=>naLoja(p)?v!=="enviado":v!=="pronto para retirar").forEach(v=>{const bloq=p.status!=="pago"&&SO_PAGO.includes(v)&&v!==p.envio_status;
   const o=el("option",null,(naLoja(p)&&v==="entregue"?"Retirado":v[0].toUpperCase()+v.slice(1))+(bloq?" (após o pagamento)":""));o.value=v;o.disabled=bloq;s.append(o)});s.value=p.envio_status;
@@ -206,10 +212,10 @@ function seletorEntrega(p){const s=el("select");s.setAttribute("aria-label","Ent
 async function salvar(p,s,r,msg,bt){
  if(p.status!=="pago"&&SO_PAGO.includes(s.value)&&s.value!==p.envio_status){msg.style.color="#8a2f22";msg.textContent="Só depois do pagamento aprovado.";return false}
  bt.disabled=true;msg.textContent="Salvando...";
- const {data,error}=await sb.from("pedidos").update({envio_status:s.value,rastreio:r.value.trim()||null}).eq("id",p.id).select("id");
+ const {data,error}=await sb.from("pedidos").update({envio_status:s.value,rastreio:s.value==="cancelado"?null:r.value.trim()||null}).eq("id",p.id).select("id");
  bt.disabled=false;const ok=!error&&data?.length;msg.style.color=ok?"#1f5a35":"#8a2f22";
  msg.textContent=ok?"Salvo. A cliente já vê em Meus pedidos.":error&&/pagamento/i.test(error.message)?"Só depois do pagamento aprovado.":"Não foi possível salvar.";
- if(ok){p.envio_status=s.value;p.rastreio=r.value.trim()||null}return ok}
+ if(ok){p.envio_status=s.value;p.rastreio=s.value==="cancelado"?null:r.value.trim()||null}return ok}
 
 function linha(p){
  const tr=el("tr",novos.has(p.id)?"novo":""),e=p.endereco||{},td=(...c)=>{const d=el("td");d.append(...c);tr.append(d);return d};
@@ -219,7 +225,7 @@ function linha(p){
  td(el("span",null,(p.itens||[]).map(i=>`${i.nome} (${i.tam})${i.qtd>1?" ×"+i.qtd:""}`).join(", ")),el("small",null,`${reais(p.total_centavos)} · ${naLoja(p)?"Retirada na loja":p.frete_nome}`));
  const [pt,pc]=PAG[p.status]||[p.status,"esp"];const cp=td(el("span","pill "+pc,pt));if(naLoja(p)){cp.append(" ");cp.append(el("span","pill loja","Retirada"))}
  const s=seletorEntrega(p);td(s);
- const r=el("input");r.placeholder=naLoja(p)?"Não precisa":"Código";r.disabled=naLoja(p);r.value=p.rastreio||"";r.setAttribute("aria-label","Rastreio do pedido "+cod(p));td(r);
+ const r=el("input");r.placeholder=naLoja(p)?"Não precisa":"Código";r.value=p.rastreio||"";ligaRastreio(p,s,r,"Código");r.setAttribute("aria-label","Rastreio do pedido "+cod(p));td(r);
  const ac=el("div","acoes"),msg=el("span","msg");msg.setAttribute("role","status");
  const sv=el("button","bt esc","Salvar");sv.type="button";sv.onclick=()=>salvar(p,s,r,msg,sv);
  const fi=el("button","bt","Ver ficha");fi.type="button";fi.onclick=()=>abrirFicha(p);
@@ -263,7 +269,7 @@ async function abrirFicha(p){
  g.append(va);
  // atualizar entrega
  const up=el("div","noprint");up.append(el("h3",null,"Atualizar entrega"));
- const s=seletorEntrega(p),r=el("input");r.placeholder=naLoja(p)?"Não precisa":"Código de rastreio";r.disabled=naLoja(p);r.value=p.rastreio||"";r.style.marginTop="8px";r.setAttribute("aria-label","Rastreio");
+ const s=seletorEntrega(p),r=el("input");r.placeholder=naLoja(p)?"Não precisa":"Código de rastreio";r.value=p.rastreio||"";ligaRastreio(p,s,r,"Código de rastreio");r.style.marginTop="8px";r.setAttribute("aria-label","Rastreio");
  const msg=el("span","msg");const sv=el("button","bt esc conf","Salvar");sv.type="button";
  sv.onclick=async()=>{if(await salvar(p,s,r,msg,sv)){carregarHist(p);atualizarWa()}};
  up.append(s,r,sv,el("br"),msg);g.append(up);
