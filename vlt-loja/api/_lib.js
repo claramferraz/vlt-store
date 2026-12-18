@@ -44,7 +44,8 @@ function lerCep(cep) {
   return n;
 }
 
-async function cotar(cep, itens) {
+async function cotar(cep, itens) { return require("./_beneficios").frete(itens, await cotarME(cep, itens)); }
+async function cotarME(cep, itens) {
   const lista = await chamar(ME_URL + "/api/v2/me/shipment/calculate", {
     method: "POST",
     headers: {
