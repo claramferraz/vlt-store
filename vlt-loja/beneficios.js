@@ -32,7 +32,7 @@ window.total=function(){
  const f=opcoes.find(o=>String(o.id)===$("frete").value);
  $("total").innerHTML=`Peças: ${reais(sub)}`+(desc?` · <span class="desc">Desconto Pix: −${reais(desc)}</span>`:"")+
   (f?` · Frete: ${f.centavos?reais(f.centavos):"grátis"} · <b>Total: ${reais(sub-desc+f.centavos)}</b>`:"");
- $("pagar").textContent=ehPix()?"Pagar com Pix":"Pagar com Mercado Pago"};
+ $("pagar").textContent=ehPix()?"Gerar código Pix":"Pagar com Mercado Pago"};
 const antes=window.atualizar;
 window.atualizar=function(){antes();faixa()};
 document.querySelectorAll('input[name="pgto"]').forEach(r=>r.onchange=total);
@@ -55,10 +55,11 @@ $("compra").onsubmit=async e=>{
  e.preventDefault();
  const s=sb&&(await sb.auth.getSession()).data.session;
  if(!s){aviso("Entre na sua conta para comprar.");$("bconta").click();return}
- $("pagar").disabled=true;aviso(ehPix()?"Abrindo o pagamento com Pix...":"Abrindo o pagamento...");
+ $("pagar").disabled=true;aviso(ehPix()?"Gerando o código Pix...":"Abrindo o pagamento...");
  const endereco=Object.fromEntries(["cep","nome","telefone","rua","numero","complemento","bairro","cidade","uf"].map(i=>[i,$(i).value]));
  try{
   const d=await api("pedido",{itens:itensApi(),endereco,freteId:$("frete").value,pix:ehPix()},s.access_token);
+  if(d.pix&&window.vltPix){aviso("");$("pagar").disabled=false;vltPix(d.pix);return}
   location.href=d.url;
  }catch(err){aviso(err.message);$("pagar").disabled=false}};
 
