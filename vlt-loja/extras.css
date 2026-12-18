@@ -30,7 +30,7 @@
 .pthumbs{position:absolute;left:14px;top:14px;display:flex;flex-direction:column;gap:8px;z-index:1}
 .pthumbs button{width:58px;height:76px;padding:0;border:1px solid rgba(255,255,255,.7);background:#eee center/cover;opacity:.85}
 .pthumbs button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px;opacity:1}
-.pnota5{display:flex;align-items:center;gap:8px;margin:6px 0 2px;font-size:14px;color:var(--mudo);background:none;border:0;padding:0;letter-spacing:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.pnota5{display:flex;align-items:center;gap:8px;margin:14px 0 20px;font-size:14px;color:var(--mudo);background:none;border:0;padding:0;letter-spacing:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .estrelas{color:var(--ouro);letter-spacing:2px;font-size:15px}
 .pavise{display:block;margin:12px 0 18px;font-size:14px;color:var(--mudo)}
 .pavise a{color:var(--ink)}
@@ -63,7 +63,7 @@
 .plook button{background:none;border:0;padding:0;color:var(--ink);text-align:left;letter-spacing:0;font-size:13px;line-height:1.35}
 .plook img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;margin-bottom:6px;background:var(--areia)}
 .plook b{display:block;font-weight:600;margin-top:2px}
-.pconsult{margin-top:14px;font-size:14px;color:var(--mudo);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pconsult{margin-top:20px;font-size:14px;color:var(--mudo);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .pconsult a{border:1px solid var(--areia);border-radius:20px;padding:6px 14px;color:var(--ink);text-decoration:none}
 .pconsult a:hover{border-color:var(--ink)}
 @media(max-width:800px){.pthumbs{left:10px;top:auto;bottom:10px;flex-direction:row}.pthumbs button{width:46px;height:60px}}
@@ -114,3 +114,5 @@ footer.rod{text-align:left;padding:54px 0 0;font-size:14px}
 #info th,#info td{border-bottom:1px solid var(--areia);padding:8px;text-align:left}
 #info .ifechar{position:absolute;top:10px;right:10px;width:40px;height:40px;padding:0;background:none;color:var(--ink);border:0;font-size:26px}
 #sacola.aberta~#wafab,#sacola.aberta~#wapop{display:none}
+#pgrade[hidden]~#padd{margin-top:32px}
+#produto .ploja{margin-top:14px}
