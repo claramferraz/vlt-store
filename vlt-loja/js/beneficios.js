@@ -15,7 +15,7 @@ if(barra){
 
 // 2. Sacola: quanto falta para o frete grátis e forma de pagamento
 $("itens").insertAdjacentHTML("afterend",'<div id="fgratis" aria-live="polite"></div>');
-$("nome").closest("label").insertAdjacentHTML("afterend",'<label>Celular com DDD (WhatsApp)<input id="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(81) 99999-9999" required></label><p class="tnota">Usamos só para avisar sobre este pedido.</p>');
+$("nome").closest("label").insertAdjacentHTML("afterend",'<label>Celular com DDD do estado (WhatsApp)<input id="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(81) 99999-9999" required></label><p class="tnota">O DDD é o código de 2 números do seu estado (ex.: 81 em Pernambuco). Usamos só para avisar sobre este pedido.</p>');
 $("total").insertAdjacentHTML("beforebegin",`<fieldset id="pgto"><legend>Forma de pagamento</legend>
 <label><input type="radio" name="pgto" value="pix" checked> Pix <b>5% OFF nas peças</b></label>
 <label><input type="radio" name="pgto" value="cartao"> Cartão e outros meios</label></fieldset>`);

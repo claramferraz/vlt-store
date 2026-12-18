@@ -39,7 +39,7 @@ document.addEventListener("change",e=>{const c=e.target;if(c.setCustomValidity&&
 // Celular: máscara (81) 99999-9999 e conferência do DDD
 const tel=$("telefone");
 if(tel){const conferir=()=>{const d=tel.value.replace(/\D/g,"").replace(/^55(?=\d{10,11}$)/,"");
-  tel.setCustomValidity(!d?"Preencha este campo.":d.length<10||d.length>11?"Informe o celular com DDD, por exemplo (81) 99999-9999.":"")};
+  tel.setCustomValidity(!d?"Preencha este campo.":d.length<10||d.length>11?"Informe o celular com o DDD do seu estado, por exemplo (81) 99999-9999.":"")};
  tel.addEventListener("input",()=>{let d=tel.value.replace(/\D/g,"").slice(0,11);
   tel.value=d.length>6?`(${d.slice(0,2)}) ${d.slice(2,d.length-4)}-${d.slice(-4)}`:d.length>2?`(${d.slice(0,2)}) ${d.slice(2)}`:d;conferir()});conferir()}
 // CEP: só números, 8 dígitos
