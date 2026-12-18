@@ -29,23 +29,48 @@ Loja online para a **VLT Store**, multimarcas de moda feminina em Recife, feita 
 ## Estrutura
 
 ```
-vlt-loja/            <- pasta publicada (Root Directory na Vercel)
-  index.html         site completo: vitrine, sacola, conta e checkout
-  catalogo.json      catálogo: categoria, preço em centavos, tamanhos, peso, medidas e foto
-  catalogo.js        abas da vitrine e cartões com foto
-  pedidos.js/.css    página Meus pedidos
-  supabase.sql       cria a tabela de pedidos e as regras de acesso
-  api/_lib.js        código comum: catálogo, frete, validações e erros
-  api/frete.js       POST /api/frete: cota o frete
-  api/pedido.js      POST /api/pedido: cria o pedido e o pagamento
-  api/webhook.js     POST /api/webhook: recebe o aviso do Mercado Pago
-docs/                documentação completa
-index.html           versão antiga, não é publicada
+vlt-loja/                 <- pasta publicada (Root Directory na Vercel)
+  index.html              loja: vitrine, sacola, conta e checkout
+  painel.html             painel da equipe (/painel.html)
+  catalogo.json           catálogo: categoria, preço em centavos, tamanhos, peso, medidas e foto
+  css/                    estilos
+    visual.css            visual da vitrine (menu, banner, cartões)
+    produto.css           página da peça e tamanho ideal
+    pedidos.css           página Meus pedidos
+    extras.css            benefícios, consultoras, rodapé, Pix e Minha conta
+  js/                     comportamento do site (carregado no fim do index.html)
+    catalogo.js           abas da vitrine e cartões
+    visual.js             menu, ícones e busca
+    busca.js              busca por características ("vestido vermelho", "saia longa")
+    banner.js             banner da página inicial
+    produto.js            página da peça e tamanho ideal
+    detalhes.js           detalhes da peça
+    peca-mais.js          fotos, como veste, composição, avaliações e complete o look
+    beneficios.js         barra de benefícios, Pix 5% OFF, frete grátis e retirada
+    pix.js                janela com o QR code e o copia e cola do Pix
+    pedidos.js            página Meus pedidos
+    conta.js              cadastro com endereço e página Minha conta
+    formularios.js        campos obrigatórios e mensagens de erro em português
+    consultoras.js        consultoras e botão do WhatsApp
+    rodape.js             rodapé e políticas da loja
+  api/                    funções do servidor na Vercel
+    _lib.js               código comum: catálogo, frete, validações e erros
+    _beneficios.js        frete grátis, retirada na loja e desconto do Pix
+    frete.js              POST /api/frete: cota o frete
+    pedido.js             POST /api/pedido: cria o pedido e o pagamento
+    webhook.js            POST /api/webhook: recebe o aviso do Mercado Pago
+supabase/                 banco de dados (rode no SQL Editor, nesta ordem)
+  01-pedidos.sql          tabela de pedidos e regras de acesso
+  02-equipe-e-avaliacoes.sql  equipe, painel e avaliações
+  03-painel-historico.sql histórico dos pedidos e "pronto para retirar"
+  04-entrega-so-pago.sql  "enviado" só depois do pagamento aprovado
+docs/                     documentação completa
+  versao-antiga/          primeira versão do site, não é publicada
 ```
 
 ## Como configurar
 
-1. **Supabase:** rode `vlt-loja/supabase.sql` no SQL Editor. Em *Authentication → URL Configuration*, use o endereço do site em **Site URL** e **Redirect URLs**.
+1. **Supabase:** rode os arquivos da pasta `supabase/` no SQL Editor, na ordem dos números. Em *Authentication → URL Configuration*, use o endereço do site em **Site URL** e **Redirect URLs**.
 2. **Vercel:** importe o repositório, defina **Root Directory** como `vlt-loja` e crie as variáveis abaixo.
 3. **Publicar:** cada commit na branch `main` gera uma nova publicação.
 

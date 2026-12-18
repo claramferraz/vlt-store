@@ -23,7 +23,7 @@ Conta e token criados em sandbox.melhorenvio.com.br, com permissão de cálculo 
 
 ## 7. Catálogo
 
-Os produtos ficam em `vlt-loja/catalogo.json`, e as abas da vitrine são montadas por `vlt-loja/catalogo.js`. Campos: `id` (único), `nome`, `cat` (Vestidos, Partes de cima, Partes de baixo ou Semijoias), `sub` (Festa ou Casual, só nos vestidos), `preco` em centavos, `peso` em kg, `largura`, `altura` e `comprimento` em cm, `tam` (lista de tamanhos) e `foto`. Os preços e medidas atuais são fictícios.
+Os produtos ficam em `vlt-loja/catalogo.json`, e as abas da vitrine são montadas por `vlt-loja/js/catalogo.js`. Campos: `id` (único), `nome`, `cat` (Vestidos, Partes de cima, Partes de baixo ou Semijoias), `sub` (Festa ou Casual, só nos vestidos), `preco` em centavos, `peso` em kg, `largura`, `altura` e `comprimento` em cm, `tam` (lista de tamanhos) e `foto`. Os preços e medidas atuais são fictícios.
 
 O campo `foto` aceita o código de uma foto do Unsplash ou um link completo de imagem. As fotos atuais são do Unsplash, de uso livre pela licença do site, e só ilustram o catálogo: não são peças da VLT Store. Fotos do Instagram da loja só devem ser usadas com autorização dela.
 
@@ -53,7 +53,7 @@ Para mudar uma peça de aba, troque `cat` (e `sub`, se for vestido). Mantenha os
 - Sem painel da loja: os pedidos são vistos na tabela `pedidos` do Supabase.
 - O webhook não valida a assinatura `x-signature`; a segurança vem da consulta direta ao Mercado Pago.
 - E-mail enviado pelo Gmail: limite diário e risco de cair no spam.
-- `supabase.sql` fica acessível no endereço do site. Ele só tem a estrutura da tabela, sem dados.
+- Os arquivos SQL ficam na pasta `supabase/`, fora da pasta publicada, e não aparecem no endereço do site.
 - A mensagem de "muitas tentativas" no cadastro ainda não foi publicada.
 
 Para produção: autorização da VLT Store; contas da própria loja no Mercado Pago e no Melhor Envio; `ME_URL` de produção, sem o frete de teste; domínio e e-mail próprios; produtos reais; políticas de privacidade e de trocas; retirada do aviso de modo de teste.

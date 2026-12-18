@@ -1,0 +1,119 @@
+/* Melhorias da proposta: barra de benefícios, sacola com Pix, página da peça completa, consultoras e rodapé de confiança. */
+
+/* Barra de benefícios (melhoria 2) */
+.aviso.benef{display:flex;justify-content:center;align-items:center;gap:0;padding:10px 16px;font-size:13px;letter-spacing:.04em;border-bottom:3px solid var(--ouro);position:relative;min-height:40px;box-sizing:border-box}
+.benef span{padding:0 26px;font-weight:600;white-space:nowrap}
+.benef span+span{border-left:1px solid #5a5148}
+.benef small{position:absolute;right:16px;font-size:11px;color:#bdb3a6;letter-spacing:.02em}
+@media(max-width:1100px){.benef small{position:static;margin-left:18px}}
+@media(max-width:800px){
+ .aviso.benef{display:block;text-align:center;height:auto}
+ .benef span{display:none;padding:0;border:0!important}
+ .benef span.on{display:inline;animation:benefIn .5s}
+ .benef small{display:block;margin:2px 0 0}
+}
+@keyframes benefIn{from{opacity:0}to{opacity:1}}
+
+/* Sacola: frete grátis e forma de pagamento */
+#fgratis{margin:14px 0 4px;font-size:14px}
+#fgratis .barra{height:6px;background:var(--areia);margin-top:6px;border-radius:3px;overflow:hidden}
+#fgratis .barra i{display:block;height:100%;background:var(--ouro);border-radius:3px;transition:width .4s}
+#pgto{border:1px solid var(--areia);padding:10px 14px 12px;margin:14px 0 6px}
+#pgto legend{font-size:13px;padding:0 6px;color:var(--mudo)}
+#pgto label{display:flex;gap:10px;align-items:center;margin:6px 0 0;font-size:15px;cursor:pointer}
+#pgto input{width:auto;margin:0;accent-color:var(--ink)}
+#pgto b{color:var(--ouro);font-weight:600}
+#total .desc{color:#2f6b45}
+
+/* Página da peça (melhoria 4) */
+#produto .pf{position:relative}
+.pthumbs{position:absolute;left:14px;top:14px;display:flex;flex-direction:column;gap:8px;z-index:1}
+.pthumbs button{width:58px;height:76px;padding:0;border:1px solid rgba(255,255,255,.7);background:#eee center/cover;opacity:.85}
+.pthumbs button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px;opacity:1}
+.pnota5{display:flex;align-items:center;gap:8px;margin:14px 0 20px;font-size:14px;color:var(--mudo);background:none;border:0;padding:0;letter-spacing:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.estrelas{color:var(--ouro);letter-spacing:2px;font-size:15px}
+.pavise{display:block;margin:12px 0 18px;font-size:14px;color:var(--mudo)}
+.pavise a{color:var(--ink)}
+#produto .pbloco{border-top:1px solid var(--areia);margin:26px 0 0;padding:22px 0 0;background:none}
+.pbloco>h3,.pbloco>summary{font:600 13px Figtree,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin:0 0 16px;cursor:default}
+.pbloco>summary{cursor:pointer;margin:0;list-style:none;display:flex;justify-content:space-between}
+.pbloco>summary::after{content:"+";font-size:18px;line-height:1}
+.pbloco[open]>summary::after{content:"−"}
+.pbloco[open]>summary{margin-bottom:14px}
+.escv{display:grid;grid-template-columns:110px 1fr;gap:16px 18px;align-items:center;font-size:14px}
+.escv .linha{position:relative;display:flex;justify-content:space-between;border-top:2px solid var(--areia);padding-top:8px;color:var(--mudo);font-size:12px}
+.escv .linha i{position:absolute;top:-7px;width:12px;height:12px;border-radius:50%;background:var(--ink);transform:translateX(-50%)}
+.escv .linha span:nth-child(2){text-align:center}
+.pcomp dl{display:grid;grid-template-columns:120px 1fr;gap:8px 14px;margin:0;font-size:14px}
+.pcomp dt{color:var(--mudo)}.pcomp dd{margin:0}
+.pmini{font-size:12px;color:var(--mudo);margin:12px 0 0}
+.pav .resumo{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
+.pav .media{font:300 34px "Josefin Sans",sans-serif!important}
+.pav ul{list-style:none;margin:0;padding:0}
+.pav li{border-bottom:1px solid #f0ebe3;padding:12px 0;font-size:14px}
+.pav li .quem{color:var(--mudo);font-size:12px;margin-top:4px}
+.pav form{background:#faf7f2;padding:14px;margin-top:12px;display:grid;gap:10px}
+.pav form .nota{display:flex;gap:4px}
+.pav form .nota button{background:none;border:0;color:#cbbfae;font-size:26px;padding:0 2px;letter-spacing:0;line-height:1}
+.pav form .nota button.on{color:var(--ouro)}
+.pav textarea{min-height:70px;font:inherit;padding:8px;border:1px solid var(--areia);resize:vertical}
+.pav input{padding:8px;border:1px solid var(--areia)}
+.pav .msg{font-size:13px;color:var(--mudo);margin:0}
+.plook{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.plook button{background:none;border:0;padding:0;color:var(--ink);text-align:left;letter-spacing:0;font-size:13px;line-height:1.35}
+.plook img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;margin-bottom:6px;background:var(--areia)}
+.plook b{display:block;font-weight:600;margin-top:2px}
+.pconsult{margin-top:20px;font-size:14px;color:var(--mudo);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pconsult a{border:1px solid var(--areia);border-radius:20px;padding:6px 14px;color:var(--ink);text-decoration:none}
+.pconsult a:hover{border-color:var(--ink)}
+@media(max-width:800px){.pthumbs{left:10px;top:auto;bottom:10px;flex-direction:row}.pthumbs button{width:46px;height:60px}}
+
+/* Consultoras (melhoria 6) */
+#contato .consult{display:grid;grid-template-columns:repeat(3,minmax(0,240px));gap:20px;justify-content:center;margin:26px 0 14px}
+.ccard{border:1px solid var(--areia);background:#fff;padding:24px 16px 20px;text-align:center;text-decoration:none;color:var(--ink);display:block;transition:border-color .2s}
+.ccard:hover,.ccard:focus-visible{border-color:var(--ink)}
+.ccard .ini{width:58px;height:58px;border-radius:50%;border:1px solid var(--ouro);display:grid;place-items:center;margin:0 auto 12px;font:300 22px "Josefin Sans",sans-serif!important;color:var(--ouro)}
+.ccard b{display:block;font-weight:600;font-size:16px}
+.ccard .esp{display:block;font-size:14px;color:var(--mudo);margin-top:2px}
+.ccard .cst{display:inline-flex;align-items:center;gap:6px;font-size:13px;margin-top:10px;color:var(--mudo)}
+.ccard .cst i{width:8px;height:8px;border-radius:50%;background:#b8ae9f}
+.ccard .cst.on{color:#2f6b45}.ccard .cst.on i{background:#2f9e57}
+.cnota{font-size:14px;color:var(--mudo)}
+#wafab{position:fixed;right:22px;bottom:22px;width:60px;height:60px;border-radius:50%;background:#25d366;border:0;padding:0;display:grid;place-items:center;box-shadow:0 6px 22px rgba(0,0,0,.22);z-index:20;cursor:pointer}
+#wafab svg{width:32px;height:32px;fill:#fff}
+#wapop{position:fixed;right:22px;bottom:94px;width:300px;background:#fff;border:1px solid var(--areia);box-shadow:0 14px 40px rgba(0,0,0,.16);z-index:20;padding:16px}
+#wapop h3{font:600 15px Figtree,sans-serif;margin:0 0 10px}
+#wapop a{display:flex;gap:12px;align-items:center;padding:10px 6px;color:var(--ink);text-decoration:none;border-top:1px solid #f0ebe3}
+#wapop a:hover{background:#faf7f2}
+#wapop .ini{width:38px;height:38px;border-radius:50%;border:1px solid var(--ouro);display:grid;place-items:center;color:var(--ouro);flex:none}
+#wapop small{display:block;color:var(--mudo);font-size:12px}
+@media(max-width:800px){#contato .consult{grid-template-columns:1fr;max-width:340px;margin-inline:auto}#wafab{right:16px;bottom:16px;width:54px;height:54px}#wapop{right:12px;left:12px;width:auto;bottom:80px}}
+
+/* Rodapé de confiança (melhoria 7) */
+footer.rod{text-align:left;padding:54px 0 0;font-size:14px}
+.rod .cols{max-width:1240px;margin:0 auto;padding:0 36px;display:grid;grid-template-columns:repeat(4,1fr);gap:36px}
+.rod h4{font:300 14px "Josefin Sans",sans-serif!important;letter-spacing:.2em;text-transform:uppercase;color:#fff;margin:0 0 16px}
+.rod ul{list-style:none;margin:0;padding:0}
+.rod li{margin:0 0 9px}
+.rod a,.rod button.lk{color:#d9d2c7;text-decoration:none;background:none;border:0;padding:0;font-size:14px;letter-spacing:0;text-align:left;cursor:pointer}
+.rod a:hover,.rod button.lk:hover{color:#fff;text-decoration:underline}
+.rod .bands{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.rod .bands span{background:#fff;color:var(--ink);font-size:11px;font-weight:600;padding:4px 7px;border-radius:3px;letter-spacing:.04em}
+.rod .seg{display:flex;align-items:center;gap:8px;margin-top:10px}
+.rod .seg svg{width:15px;height:15px;fill:none;stroke:#d4b27a;stroke-width:2}
+.rod .base{border-top:1px solid #3a342e;margin-top:44px;padding:18px 36px;text-align:center;font-size:12px;color:#a69c8f}
+@media(max-width:900px){.rod .cols{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.rod .cols{grid-template-columns:1fr;gap:28px}}
+#info{width:min(640px,92vw);border:0;padding:36px 36px 28px;max-height:86vh;overflow:auto}
+#info::backdrop{background:rgba(27,24,21,.5)}
+#info h2{margin:0 0 18px;font-size:24px}
+#info p,#info li{font-size:15px;line-height:1.6;color:#3b352f}
+#info ul{padding-left:20px}
+#info .modelo{font-size:13px;color:var(--mudo);border-top:1px solid var(--areia);padding-top:12px;margin-top:18px}
+#info table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+#info th,#info td{border-bottom:1px solid var(--areia);padding:8px;text-align:left}
+#info .ifechar{position:absolute;top:10px;right:10px;width:40px;height:40px;padding:0;background:none;color:var(--ink);border:0;font-size:26px}
+#sacola.aberta~#wafab,#sacola.aberta~#wapop{display:none}
+#pgrade[hidden]~#padd{margin-top:32px}
+#produto .ploja{margin-top:14px}
+.tnota{font-size:12px;color:var(--mudo);margin:4px 0 10px}

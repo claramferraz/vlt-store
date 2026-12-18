@@ -58,7 +58,7 @@ Se o Melhor Envio de testes recusar todas as transportadoras, `/api/frete` devol
 
 ## 5. Banco de dados
 
-Tabela `public.pedidos`, criada por `supabase.sql`:
+Tabela `public.pedidos`, criada por `supabase/01-pedidos.sql`:
 
 | Coluna | Conteúdo |
 |---|---|

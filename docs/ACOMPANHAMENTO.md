@@ -7,7 +7,7 @@ A página **Meus pedidos** (`/#meus-pedidos`, botão no topo do site) mostra cad
 - **Rastreio:** código com botão de copiar e link para o Melhor Rastreio.
 - Itens, frete, total, endereço e data da última atualização.
 
-Arquivos: `vlt-loja/pedidos.js` e `vlt-loja/pedidos.css`, carregados no fim do `index.html`.
+Arquivos: `vlt-loja/js/pedidos.js` e `vlt-loja/css/pedidos.css`, carregados no fim do `index.html`.
 
 ## Como a loja atualiza a entrega
 

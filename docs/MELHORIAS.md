@@ -10,7 +10,7 @@ Escolhidas depois da análise de mercado. Tudo continua em modo de teste.
   - **Frete grátis:** a opção mais barata sai de graça quando as peças somam R$ 399 ou mais.
   - **Retirada na loja:** opção grátis "Retirar na loja · Tamarineira" na lista de frete.
 - Sacola: mostra quanto falta para o frete grátis e a escolha "Pix" ou "Cartão e outros meios", com o desconto no total.
-- Arquivo: `vlt-loja/beneficios.js`. Para mudar os valores, altere `FRETE_GRATIS` e `PIX` nos dois arquivos.
+- Arquivo: `vlt-loja/js/beneficios.js`. Para mudar os valores, altere `FRETE_GRATIS` e `PIX` nos dois arquivos.
 
 ## Página da peça (melhoria 4)
 
@@ -22,19 +22,19 @@ Somado ao que já existia (etiquetas, parcelas, tamanhos, tamanho ideal, tabela 
 - Como veste (caimento e comprimento), composição e cuidados. São dados de exemplo; a loja confirma os de cada peça.
 - Avaliações: qualquer pessoa lê; só quem comprou a peça com pagamento aprovado pode avaliar, uma vez por peça (tabela `avaliacoes`).
 - Complete o look: semijoias nas roupas e vestidos nas semijoias.
-- Arquivo: `vlt-loja/peca-mais.js`.
+- Arquivo: `vlt-loja/js/peca-mais.js`.
 
 ## Consultoras a um toque (melhoria 6)
 
 - Cartões da Ana, Carol e Rebeca na seção Atendimento, com especialidade e "Atendendo agora" pelo horário da loja.
 - Botão fixo de WhatsApp em todas as páginas e atalho dentro da peça. Se a cliente está vendo uma peça, a mensagem já vai com ela, o tamanho e o link (`/#peca=<id>`), que abre a peça direto.
-- Arquivo: `vlt-loja/consultoras.js`. As especialidades são provisórias: confirmar com a loja.
+- Arquivo: `vlt-loja/js/consultoras.js`. As especialidades são provisórias: confirmar com a loja.
 
 ## Rodapé de confiança (melhoria 7)
 
 - Ajuda (trocas, entrega, guia de tamanhos, perguntas frequentes, meus pedidos), A VLT (sobre, loja, trabalhe conosco, privacidade), Pagamento (bandeiras, pagamento seguro) e A loja (Google Maps, endereço, telefone, Instagram).
 - Os textos das políticas são modelos e aparecem marcados assim. A loja revisa antes de vender.
-- O CNPJ aparece quando for preenchido em `CNPJ` no topo de `vlt-loja/rodape.js`.
+- O CNPJ aparece quando for preenchido em `CNPJ` no topo de `vlt-loja/js/rodape.js`.
 
 ## Painel da loja (melhoria 8)
 
@@ -46,7 +46,7 @@ Somado ao que já existia (etiquetas, parcelas, tamanhos, tamanho ideal, tabela 
 
 ## Banco de dados
 
-`vlt-loja/supabase-melhorias.sql` cria a tabela `equipe`, a função `e_equipe()`, as regras do painel e a tabela `avaliacoes`. Já aplicado no projeto do Supabase.
+`supabase/02-equipe-e-avaliacoes.sql` cria a tabela `equipe`, a função `e_equipe()`, as regras do painel e a tabela `avaliacoes`. Já aplicado no projeto do Supabase.
 
 ## Painel da loja: melhorias rápidas
 
@@ -56,4 +56,6 @@ Somado ao que já existia (etiquetas, parcelas, tamanhos, tamanho ideal, tabela 
 - **Aviso de pedido novo:** a cada 30 segundos o painel procura pedidos pagos novos, toca um som, mostra um aviso e destaca a linha. "Ativar aviso de pedido novo" liga também a notificação do navegador.
 - **Busca, período e planilha:** busca por número, cliente, peça, cidade ou rastreio; filtro de datas; "Baixar planilha" gera um CSV (abre no Excel e no Google Planilhas) com os pedidos filtrados.
 - **Histórico:** cada mudança de pagamento, entrega ou rastreio fica registrada com data e autor (tabela `pedidos_historico`, só a equipe lê).
-- Banco: `vlt-loja/supabase-painel2.sql`, já aplicado.
+- Banco: `supabase/03-painel-historico.sql`, já aplicado.
+
+- Banco: `supabase/04-entrega-so-pago.sql`, já aplicado. Impede marcar "pronto para retirar", "enviado" ou "entregue" antes do pagamento aprovado.

@@ -1,0 +1,52 @@
+/* Detalhe da peça (janela aberta ao clicar na foto ou no nome). Usa as cores e fontes da VLT. */
+#produto{width:min(1080px,94vw);max-width:none;max-height:90vh;padding:0;border:0;background:#fff;overflow:hidden}
+#produto[open]{display:grid;grid-template-columns:44fr 56fr}
+#produto .pf{background:var(--areia) center/cover}
+#produto .pf img{width:100%;height:100%;max-height:90vh;object-fit:cover;display:block}
+#produto .pi{padding:40px 44px 32px;max-height:90vh;overflow:auto}
+#produto .px{position:absolute;top:10px;right:10px;width:44px;height:44px;padding:0;background:#fff;color:var(--ink);border:0;font-size:28px;line-height:1;z-index:2}
+.ptags{display:flex;gap:8px;flex-wrap:wrap}
+.ptags span{font-size:13px;padding:5px 14px;border-radius:20px;background:#eee9e1}
+.ptags .c{background:var(--areia)}
+#pnome{font-size:clamp(32px,3.4vw,46px);margin:16px 0 12px;text-align:left}
+.ppreco{display:flex;align-items:baseline;gap:6px 18px;flex-wrap:wrap}
+.ppreco strong{font:400 34px/1.1 Jost,sans-serif}
+.ppreco small{color:var(--mudo);font-size:14px}
+.pcb{display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px;background:var(--bg);padding:8px 14px;margin:16px 0 4px;font-size:14px}
+.link{background:none;border:0;padding:0;color:var(--mudo);text-decoration:underline;font-size:14px;letter-spacing:0}
+.pnota{font-size:13px;color:var(--mudo);margin-top:8px}
+.plt{margin:24px 0 10px}
+.ptams{display:flex;gap:12px;flex-wrap:wrap}
+.ptams button{width:54px;height:54px;border-radius:50%;padding:0;background:#fff;color:var(--ink);border:1px solid #cfc6b8;font-size:15px}
+.ptams button:hover{border-color:var(--ink)}
+.ptams button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#perro{color:#9b2c2c;font-size:14px;min-height:22px;margin-top:6px}
+.pfer{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 0 18px}
+.pfer button{background:var(--bg);color:var(--ink);border:0;border-radius:30px;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;font-size:15px}
+.pfer button:hover{background:var(--areia)}
+#produto svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4;flex:none}
+#padd{width:100%;padding:18px;font-size:16px}
+.ploja{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;padding:16px;width:100%;text-align:center}
+.pv h3{font:400 34px/1.1 "Cormorant Garamond",Georgia,serif;margin:14px 0 10px}
+#produto .pv label{display:flex;align-items:center;gap:14px;margin-top:18px;font-size:15px}
+#produto .pv label span{width:56px}
+#produto .pv input{width:150px;padding:12px;font:inherit;border:1px solid #cfc6b8}
+.op{display:grid;gap:10px;margin-top:18px}
+.op button{background:#fff;color:var(--ink);border:1px solid #cfc6b8;border-radius:30px;padding:14px}
+.op button[aria-pressed=true]{border-color:var(--ink);background:var(--bg);box-shadow:inset 0 0 0 1px var(--ink)}
+.ppassos{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:34px}
+.ppontos{display:flex;gap:8px}.ppontos i{width:8px;height:8px;border-radius:50%;background:#d8d0c4}.ppontos i.on{background:var(--ink)}
+.ppassos button:disabled{opacity:.35;cursor:not-allowed}
+.pres b{display:inline-flex;align-items:center;justify-content:center;width:76px;height:76px;border-radius:50%;background:var(--ink);color:#fff;font:400 26px Jost,sans-serif;margin:6px 0 14px}
+.pmed table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+.pmed th,.pmed td{border-bottom:1px solid var(--areia);padding:10px 6px;text-align:center}
+.pmed th{font-weight:400;color:var(--mudo)}
+.escala{display:flex;align-items:center;justify-content:center;gap:22px;margin:28px 0 22px;position:relative}.escala:before{content:"";position:absolute;left:20%;right:20%;top:50%;border-top:1px solid #cfc6b8}.escala span{position:relative;width:58px;height:58px;border-radius:50%;border:1px solid #cfc6b8;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--mudo);font-size:16px;line-height:1}.escala .ok{width:100px;height:100px;background:var(--ink);border-color:var(--ink);color:#fff;font-size:36px}.escala .ok small{font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-top:6px;color:var(--areia)}.escala .nao{opacity:.35}.chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.chips span{background:var(--bg);border-radius:20px;padding:6px 14px;font-size:14px}.rnota{text-align:center}#produto .pi{display:flex;flex-direction:column}#pv1{flex:1;display:flex;flex-direction:column;text-align:center}#pv1 .pvolta{align-self:flex-start}#ppasso{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:12px 0}#ppasso h3{margin:0 0 12px}#ppasso p{max-width:440px}#produto #pv1 label{justify-content:center}#pv1 .op{width:100%;max-width:440px}#pv1 .escala{width:100%;gap:30px;margin:40px 0 34px}#pv1 .escala:before{left:4%;right:4%}#pv1 .escala span{width:84px;height:84px;font-size:22px}#pv1 .escala .ok{width:150px;height:150px;font-size:56px}#pv1 .escala .ok small{font-size:12px;margin-top:8px}#pv1 .chips span{font-size:16px;padding:9px 20px}#pv1 .rnota{margin-top:14px}#pv1 .ppassos{flex-direction:column;gap:18px;margin-top:20px}#pv1 .ppassos>span:last-child{display:flex;gap:10px;width:100%}#pv1 .ppassos>span:last-child button{flex:1;padding:16px}@media(max-width:800px){#pv1 .escala{gap:14px;margin:28px 0 24px}#pv1 .escala span{width:60px;height:60px;font-size:18px}#pv1 .escala .ok{width:108px;height:108px;font-size:40px}#pv1 .chips span{font-size:14px;padding:7px 14px}}.card .foto,.card h3{cursor:pointer}
+.card .foto:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
+@media(max-width:800px){
+ #produto[open]{grid-template-columns:1fr;overflow:auto}
+ #produto .pf img{max-height:46vh}
+ #produto .px{position:fixed;top:calc(5vh + 10px);right:calc(3vw + 10px)}
+ #produto .pi{padding:24px 20px;max-height:none;overflow:visible}
+ .pfer{grid-template-columns:1fr}
+}
