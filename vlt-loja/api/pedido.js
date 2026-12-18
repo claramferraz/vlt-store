@@ -9,7 +9,8 @@ module.exports = L.rota(async (req, res) => {
   const usuario = await r.json();
 
   // 2. Recalcula itens e frete no servidor
-  const { itens, endereco = {}, freteId } = req.body || {};
+  const { itens, endereco = {}, freteId, pix } = req.body || {};
+  const B = require("./_beneficios");
   const lista = L.lerItens(itens);
   const cep = L.lerCep(endereco.cep);
   const campos = ["nome", "rua", "numero", "bairro", "cidade", "uf"];
@@ -20,6 +21,8 @@ module.exports = L.rota(async (req, res) => {
   }
   const frete = (await L.cotar(cep, lista)).find((f) => String(f.id) === String(freteId));
   if (!frete) throw new L.Erro(400, "Calcule o frete novamente.");
+  // Pix: 5% de desconto nas peças (o frete não entra no desconto)
+  if (pix === true) lista.forEach((p) => { p.preco = B.precoPix(p.preco); });
   const total = lista.reduce((s, p) => s + p.preco * p.qtd, 0) + frete.centavos;
 
   const site = L.env("SITE_URL").replace(/\/+$/, "");
@@ -50,6 +53,8 @@ module.exports = L.rota(async (req, res) => {
       shipments: { mode: "not_specified", cost: frete.centavos / 100 },
       back_urls: { success: site + "/?pagamento=sucesso", pending: site + "/?pagamento=pendente", failure: site + "/?pagamento=falhou" },
       auto_return: "approved",
+      // Pedido com desconto no Pix só aceita Pix no Mercado Pago
+      ...(pix === true ? { payment_methods: { excluded_payment_types: [{ id: "credit_card" }, { id: "debit_card" }, { id: "ticket" }] } } : {}),
       notification_url: site + "/api/webhook?source_news=webhooks",
     }),
   });
