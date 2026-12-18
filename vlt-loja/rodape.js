@@ -21,7 +21,7 @@ const TXT={
 <p><b>Como acompanho meu pedido?</b><br>Em Meus pedidos, no topo do site, com o pagamento, a entrega e o rastreio.</p>`],
  sobre:["Sobre a VLT",`<p>A VLT Store é uma loja multimarcas de moda feminina na Tamarineira, em Recife. Vestidos de festa e casuais, peças do dia a dia e semijoias, com atendimento de consultoras na loja e pelo WhatsApp.</p>`],
  trabalhe:["Trabalhe conosco",`<p>Quer fazer parte da equipe? Mande uma mensagem pelo Instagram <a href="https://www.instagram.com/vltstoreoficial/" target="_blank" rel="noopener">@vltstoreoficial</a> ou fale com a gerente Rebeca pelo <a href="https://wa.me/5581994076721" target="_blank" rel="noopener">WhatsApp</a>.</p>`],
- privacidade:["Política de privacidade (LGPD)",`<p><b>O que coletamos:</b> nome, e-mail e endereço de entrega, para criar sua conta, entregar os pedidos e atender você.</p>
+ privacidade:["Política de privacidade (LGPD)",`<p><b>O que coletamos:</b> nome, e-mail, celular e endereço de entrega, para criar sua conta, entregar os pedidos e avisar você sobre eles.</p>
 <p><b>Pagamentos:</b> são feitos no Mercado Pago. O site não recebe os dados do seu cartão.</p>
 <p><b>Compartilhamento:</b> só com quem precisa para concluir a compra (pagamento e transporte). Não vendemos seus dados.</p>
 <p><b>Seus direitos:</b> você pode pedir acesso, correção ou exclusão dos seus dados pelo WhatsApp da loja, como prevê a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>`]};
