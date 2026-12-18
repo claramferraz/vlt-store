@@ -116,4 +116,4 @@ footer.rod{text-align:left;padding:54px 0 0;font-size:14px}
 #sacola.aberta~#wafab,#sacola.aberta~#wapop{display:none}
 #pgrade[hidden]~#padd{margin-top:32px}
 #produto .ploja{margin-top:14px}
-.tnota{font-size:12px;color:var(--mudo);margin:-6px 0 8px}
+.tnota{font-size:12px;color:var(--mudo);margin:4px 0 10px}
