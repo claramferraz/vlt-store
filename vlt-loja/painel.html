@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel da loja · VLT Store</title>
+<style>
+@import url(https://cdn.jsdelivr.net/npm/@fontsource/josefin-sans@5/200.css);@import url(https://cdn.jsdelivr.net/npm/@fontsource/josefin-sans@5/300.css);@import url(https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/400.css);@import url(https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/600.css);
+:root{--bg:#faf7f2;--ink:#1b1815;--areia:#e8ddcd;--ouro:#9a7438;--mudo:#6f665b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 Figtree,sans-serif;display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+h1,h2,.logo{font-family:"Josefin Sans",sans-serif;font-weight:200;text-transform:uppercase;letter-spacing:.12em}
+aside{background:var(--ink);color:#d9d2c7;padding:30px 26px;display:flex;flex-direction:column;gap:6px}
+.logo{font-size:34px;color:#fff;letter-spacing:.02em;margin:0 0 26px;font-weight:300}.logo small{font-size:11px;letter-spacing:.3em;margin-left:4px}
+aside a{color:#d9d2c7;text-decoration:none;padding:6px 0}aside a.on{color:#fff;font-weight:600}
+aside .sai{margin-top:auto;font-size:13px}
+aside button{background:none;border:0;color:#d9d2c7;padding:0;font:inherit;text-decoration:underline;cursor:pointer;text-align:left}
+main{padding:36px 40px;min-width:0}
+h1{font-size:30px;margin:0 0 6px}
+.sub{color:var(--mudo);margin:0 0 24px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:26px}
+.kpi{background:#fff;border:1px solid var(--areia);padding:16px 18px}
+.kpi span{display:block;color:var(--mudo);font-size:13px}.kpi b{font:300 30px "Josefin Sans",sans-serif}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.filtros button,.bt{font:600 13px Figtree,sans-serif;border:1px solid var(--ink);background:#fff;color:var(--ink);padding:8px 14px;cursor:pointer}
+.filtros button[aria-pressed=true],.bt.esc{background:var(--ink);color:#fff}
+.filtros .at{margin-left:auto}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--areia)}
+th{text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mudo);font-weight:600;padding:12px 12px;border-bottom:2px solid var(--ink)}
+td{padding:12px;border-bottom:1px solid #efe8dd;vertical-align:top;font-size:14px}
+td small{display:block;color:var(--mudo);font-size:12px}
+.pill{display:inline-block;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill.ok{background:#dcefe2;color:#1f5a35}.pill.esp{background:#f6e3c8;color:#7a4b10}.pill.mal{background:#f4d9d4;color:#8a2f22}
+select,input{font:inherit;font-size:14px;padding:7px 8px;border:1px solid var(--areia);background:#fff;width:100%}
+.acoes{display:flex;flex-direction:column;gap:6px;min-width:150px}
+.acoes a{font-size:13px;color:var(--ink)}
+.msg{font-size:12px;color:#1f5a35;min-height:16px}
+.vazio,.aviso{background:#fff;border:1px solid var(--areia);padding:28px;text-align:center}
+.entrar{max-width:380px;margin:60px auto;background:#fff;border:1px solid var(--areia);padding:30px;display:grid;gap:12px}
+.entrar button{background:var(--ink);color:#fff;border:0;padding:12px;font:600 14px Figtree,sans-serif;cursor:pointer}
+.teste{background:#f6e3c8;color:#7a4b10;font-size:13px;padding:8px 12px;margin-bottom:20px}
+@media(max-width:900px){body{grid-template-columns:1fr}aside{flex-direction:row;align-items:center;flex-wrap:wrap;padding:14px 18px;gap:14px}.logo{margin:0;font-size:26px}aside .sai{margin:0 0 0 auto}main{padding:22px 16px}.kpis{grid-template-columns:1fr 1fr}
+ table,thead,tbody,tr,td{display:block}thead{display:none}tr{border-bottom:2px solid var(--areia);padding:8px 0}td{border:0;padding:6px 12px}}
+</style>
+</head>
+<body>
+<aside><p class="logo">VLT<small>store</small></p><a href="#" class="on">Pedidos</a><a href="/" target="_blank" rel="noopener">Ver a loja</a>
+<p class="sai"><span id="quem"></span><br><button type="button" id="sair" hidden>Sair</button></p></aside>
+<main id="main"><p class="sub">Carregando...</p></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// Painel da loja (melhoria 8): só contas da equipe (tabela equipe no Supabase) veem e alteram os pedidos.
+const SUPABASE_URL="https://ibsttooewdncuthyypmx.supabase.co",SUPABASE_KEY="sb_publishable_EZswIcLlYlzCQ2U2EXNOgg_znpQnPPZ";
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id),main=$("main");
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const reais=c=>(c/100).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const ENVIO=["aguardando envio","em preparação","enviado","entregue","cancelado"];
+const PAG={"pago":["Pago","ok"],"aguardando pagamento":["Aguardando","esp"],"pendente":["Em análise","esp"],"conferir":["Conferir valor","mal"],"recusado":["Recusado","mal"],"cancelado":["Cancelado","mal"],"estornado":["Estornado","mal"]};
+let pedidos=[],filtro="separar";
+const cod=p=>"#"+p.id.slice(0,4).toUpperCase();
+const hoje=d=>new Date(d).toLocaleDateString("pt-BR",{timeZone:"America/Recife"})===new Date().toLocaleDateString("pt-BR",{timeZone:"America/Recife"});
+const separar=p=>p.status==="pago"&&["aguardando envio","em preparação"].includes(p.envio_status);
+
+function entrar(msg){main.replaceChildren();const f=el("form","entrar");
+ f.innerHTML='<h1 style="font-size:24px;margin:0">Painel da loja</h1><p class="sub" style="margin:0">Entre com a conta da equipe.</p><label>E-mail<input type="email" name="e" autocomplete="username" required></label><label>Senha<input type="password" name="s" autocomplete="current-password" required></label><button>Entrar</button><p class="msg" role="status" style="color:#8a2f22"></p>';
+ if(msg)f.querySelector(".msg").textContent=msg;
+ f.onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.signInWithPassword({email:f.e.value,password:f.s.value});
+  if(error)f.querySelector(".msg").textContent="E-mail ou senha incorretos.";else iniciar()};main.append(f)}
+
+async function iniciar(){
+ const {data:{session}}=await sb.auth.getSession();
+ if(!session)return entrar();
+ $("quem").textContent=session.user.email;$("sair").hidden=false;
+ const {data:ok,error}=await sb.rpc("e_equipe");
+ if(error||!ok){main.replaceChildren(el("div","aviso",error?"O painel ainda não foi ativado no Supabase (falta rodar o supabase-melhorias.sql).":"Esta conta não faz parte da equipe da loja. Peça para incluir o seu e-mail na tabela equipe do Supabase."));return}
+ await carregar();setInterval(()=>{if(!document.querySelector("main :focus"))carregar()},60000)}
+
+async function carregar(){
+ const {data,error}=await sb.from("pedidos").select("id,criado_em,itens,endereco,frete_nome,frete_centavos,total_centavos,status,envio_status,rastreio,atualizado_em").order("criado_em",{ascending:false}).limit(200);
+ if(error){main.replaceChildren(el("div","aviso","Não foi possível carregar os pedidos. "+error.message));return}
+ pedidos=data;desenhar()}
+
+function desenhar(){
+ main.replaceChildren();
+ main.append(el("p","teste","Modo de teste: os pedidos vêm de pagamentos de teste do Mercado Pago."));
+ const h=el("h1",null,"Pedidos");main.append(h,el("p","sub",new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long",timeZone:"America/Recife"})));
+ const ph=pedidos.filter(p=>hoje(p.criado_em)),pagosHoje=ph.filter(p=>p.status==="pago");
+ const k=el("div","kpis");
+ [["Vendas pagas hoje",reais(pagosHoje.reduce((s,p)=>s+p.total_centavos,0))],["Pedidos hoje",ph.length],["Para separar",pedidos.filter(separar).length],["Aguardando pagamento",pedidos.filter(p=>["aguardando pagamento","pendente"].includes(p.status)).length]]
+  .forEach(([a,b])=>{const d=el("div","kpi");d.append(el("span",null,a),el("b",null,String(b)));k.append(d)});main.append(k);
+ const fl=el("div","filtros");
+ [["separar","Para separar"],["pagar","Aguardando pagamento"],["enviados","Enviados"],["todos","Todos"]].forEach(([v,t])=>{const b=el("button",null,t);b.type="button";b.setAttribute("aria-pressed",filtro===v);b.onclick=()=>{filtro=v;desenhar()};fl.append(b)});
+ const at=el("button","at","Atualizar");at.type="button";at.onclick=carregar;fl.append(at);main.append(fl);
+ const lista=pedidos.filter(p=>filtro==="todos"||(filtro==="separar"&&separar(p))||(filtro==="pagar"&&["aguardando pagamento","pendente"].includes(p.status))||(filtro==="enviados"&&p.envio_status==="enviado"));
+ if(!lista.length){main.append(el("div","vazio","Nenhum pedido aqui."));return}
+ const t=el("table");t.innerHTML="<thead><tr><th>Pedido</th><th>Cliente</th><th>Peças</th><th>Pagamento</th><th>Entrega</th><th>Rastreio</th><th>Ações</th></tr></thead>";
+ const tb=el("tbody");lista.forEach(p=>tb.append(linha(p)));t.append(tb);main.append(t)}
+
+function linha(p){
+ const tr=el("tr"),e=p.endereco||{},td=(...c)=>{const d=el("td");d.append(...c);tr.append(d);return d};
+ td(el("b",null,cod(p)),el("small",null,new Date(p.criado_em).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short",timeZone:"America/Recife"})));
+ td(el("span",null,e.nome||"—"),el("small",null,`${e.cidade||""}/${e.uf||""}`));
+ td(el("span",null,(p.itens||[]).map(i=>`${i.nome} (${i.tam})${i.qtd>1?" ×"+i.qtd:""}`).join(", ")),el("small",null,`${reais(p.total_centavos)} · ${p.frete_nome}`));
+ const [pt,pc]=PAG[p.status]||[p.status,"esp"];td(el("span","pill "+pc,pt));
+ const s=el("select");s.setAttribute("aria-label","Entrega do pedido "+cod(p));ENVIO.forEach(v=>{const o=el("option",null,v[0].toUpperCase()+v.slice(1));o.value=v;s.append(o)});s.value=p.envio_status;td(s);
+ const r=el("input");r.placeholder=p.frete_nome.startsWith("Retirar")?"Retirada na loja":"Código";r.value=p.rastreio||"";r.setAttribute("aria-label","Rastreio do pedido "+cod(p));td(r);
+ const ac=el("div","acoes"),msg=el("span","msg");msg.setAttribute("role","status");
+ const sv=el("button","bt esc","Salvar");sv.type="button";
+ sv.onclick=async()=>{sv.disabled=true;msg.textContent="Salvando...";
+  const {data,error}=await sb.from("pedidos").update({envio_status:s.value,rastreio:r.value.trim()||null}).eq("id",p.id).select("id");
+  sv.disabled=false;msg.style.color=error||!data?.length?"#8a2f22":"#1f5a35";
+  msg.textContent=error||!data?.length?"Não foi possível salvar.":"Salvo. A cliente já vê em Meus pedidos.";
+  if(!error&&data?.length){p.envio_status=s.value;p.rastreio=r.value.trim()||null}};
+ ac.append(sv);
+ if(["aguardando pagamento","pendente"].includes(p.status)){const w=el("a",null,"Lembrar no WhatsApp");w.target="_blank";w.rel="noopener";
+  w.href="https://wa.me/?text="+encodeURIComponent(`Olá, ${(e.nome||"").split(" ")[0]}! Aqui é da VLT Store. Seu pedido ${cod(p)} de ${reais(p.total_centavos)} está aguardando o pagamento. Se precisar de ajuda para concluir, é só responder esta mensagem.`);ac.append(w)}
+ if(p.status==="pago"&&!p.frete_nome.startsWith("Retirar")){const m=el("a",null,"Gerar etiqueta (Melhor Envio)");m.href="https://sandbox.melhorenvio.com.br/painel";m.target="_blank";m.rel="noopener";ac.append(m)}
+ ac.append(msg);td(ac);return tr}
+
+$("sair").onclick=async()=>{await sb.auth.signOut();location.reload()};
+iniciar();
+</script>
+</body>
+</html>
