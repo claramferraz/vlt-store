@@ -294,7 +294,7 @@ $("cform").onsubmit=async e=>{
     else if(modo==="nova"){tela("logado");avisar("Senha alterada.")}
     else{sessao(r.data.session);tela("logado")}
   }catch(err){
-    avisar(modo==="entrar"?"Não foi possível entrar. Confira e-mail e senha.":"Não foi possível concluir. Tente novamente mais tarde.");
+    avisar(window.vltErro?vltErro(err,modo):modo==="entrar"?"Não foi possível entrar. Confira e-mail e senha.":"Não foi possível concluir. Tente novamente mais tarde.");
   }
   $("csenha").value=$("csenha2").value="";$("cok").disabled=false;
 };
@@ -324,5 +324,5 @@ fetch("catalogo.json").then(r=>r.json()).then(d=>{
   }
 }).catch(()=>$("grade").textContent="Não foi possível carregar os produtos.");
 </script>
-<script src="catalogo.js"></script><script src="pedidos.js"></script><script src="visual.js"></script><script src="banner.js"></script><script src="produto.js"></script><script src="detalhes.js"></script><link rel="stylesheet" href="extras.css"><script src="beneficios.js"></script><script src="peca-mais.js"></script><script src="consultoras.js"></script><script src="rodape.js"></script></body>
+<script src="catalogo.js"></script><script src="pedidos.js"></script><script src="visual.js"></script><script src="banner.js"></script><script src="produto.js"></script><script src="detalhes.js"></script><link rel="stylesheet" href="extras.css"><script src="beneficios.js"></script><script src="peca-mais.js"></script><script src="consultoras.js"></script><script src="rodape.js"></script><script src="pix.js"></script><script src="formularios.js"></script></body>
 </html>
