@@ -3,7 +3,9 @@
 const css=document.createElement("link");css.rel="stylesheet";css.href="pedidos.css";document.head.appendChild(css);
 const PAG={"aguardando pagamento":["Aguardando pagamento",""],pendente:["Pagamento em análise",""],pago:["Pagamento aprovado","ok"],recusado:["Pagamento recusado","ruim"],cancelado:["Pedido cancelado","ruim"],estornado:["Pagamento estornado","ruim"],conferir:["Pagamento em conferência",""]};
 const ETAPAS=["Pedido recebido","Pagamento aprovado","Em preparação","Enviado","Entregue"];
-const ENVIO={"aguardando envio":1,"em preparação":2,"enviado":3,"entregue":4};
+const ENVIO={"aguardando envio":1,"em preparação":2,"pronto para retirar":3,"enviado":3,"entregue":4};
+const ETAPAS_LOJA=["Pedido recebido","Pagamento aprovado","Em preparação","Pronto para retirar","Retirado"];
+const naLoja=p=>String(p.frete_nome||"").startsWith("Retirar");
 const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
 const loja=[".hero","#colecao","#loja","#contato"];let aviso="";
 
@@ -23,12 +25,14 @@ function cartao(p){
   h.append(t,el("span","st "+cls,txt));c.append(h);
   const parado=["recusado","cancelado","estornado"].includes(p.status)||p.envio_status==="cancelado";
   if(!parado){const ol=el("ol","passos"),n=p.status==="pago"?(ENVIO[p.envio_status]??1):0;
-    ETAPAS.forEach((e,i)=>ol.append(el("li",i<=n?"feito":"",e)));c.append(ol)}
+    (naLoja(p)?ETAPAS_LOJA:ETAPAS).forEach((e,i)=>ol.append(el("li",i<=n?"feito":"",e)));c.append(ol)}
   else c.append(el("p",null,p.envio_status==="cancelado"?"Envio cancelado. Fale com a loja pelo WhatsApp.":"Este pedido não será enviado."));
   if(p.status==="aguardando pagamento")c.append(el("small",null,"Se você já pagou, a confirmação pode levar alguns minutos."));
   const ul=el("ul");(p.itens||[]).forEach(i=>ul.append(el("li",null,`${i.qtd}× ${i.nome} (${i.tam}) · ${reais(i.preco*i.qtd)}`)));c.append(ul);
   c.append(el("p",null,`Frete: ${p.frete_nome} · ${reais(p.frete_centavos)} · Total: ${reais(p.total_centavos)}`));
-  const e=p.endereco||{};c.append(el("small",null,`Entrega: ${e.rua||""}, ${e.numero||""} ${e.complemento||""} · ${e.bairro||""} · ${e.cidade||""}/${e.uf||""} · CEP ${e.cep||""}`));
+  const e=p.endereco||{};if(naLoja(p)){c.append(el("small",null,"Retirada na loja: Estr. do Arraial, 2273 · Tamarineira, Recife. Segunda a sexta, 9h às 19h; sábado, 9h às 17h."));
+    if(p.status==="pago"&&!["entregue","cancelado"].includes(p.envio_status)){const r=el("div","rastreio");r.append("Código de retirada: ",el("strong",null,p.id.slice(-6).toUpperCase())," · mostre na loja");c.append(r)}}
+  else c.append(el("small",null,`Entrega: ${e.rua||""}, ${e.numero||""} ${e.complemento||""} · ${e.bairro||""} · ${e.cidade||""}/${e.uf||""} · CEP ${e.cep||""}`));
   if(p.rastreio){const r=el("div","rastreio");r.append("Código de rastreio: ",el("strong",null,p.rastreio)," ");
     const cp=el("button","sec","Copiar");cp.style.padding="2px 10px";cp.onclick=()=>{navigator.clipboard?.writeText(p.rastreio);cp.textContent="Copiado"};
     const a=el("a",null," Rastrear no Melhor Rastreio");a.href="https://melhorrastreio.com.br";a.target="_blank";a.rel="noopener";
