@@ -176,7 +176,8 @@ function desenhar(){
  [["Vendas pagas hoje",reais(pagosHoje.reduce((s,p)=>s+p.total_centavos,0))],["Pedidos hoje",ph.length],["Para separar",pedidos.filter(separar).length],["Aguardando pagamento",pedidos.filter(aPagar).length]]
   .forEach(([a,b])=>{const d=el("div","kpi");d.append(el("span",null,a),el("b",null,String(b)));k.append(d)});main.append(k);
  const fl=el("div","filtros");
- [["separar","Para separar"],["retirar","Retirada na loja"],["pagar","Aguardando pagamento"],["enviados","Enviados"],["todos","Todos"]].forEach(([v,t])=>{const b=el("button",null,t);b.type="button";b.setAttribute("aria-pressed",filtro===v);b.onclick=()=>{filtro=v;desenhar()};fl.append(b)});
+ const conta=v=>{const f0=filtro;filtro=v;const q0=busca;busca={q:"",de:"",ate:""};const n=filtrados().length;filtro=f0;busca=q0;return n};
+ [["separar","Para separar"],["retirar","Retirada na loja"],["pagar","Aguardando pagamento"],["enviados","Enviados"],["todos","Todos"]].forEach(([v,t])=>{const b=el("button",null,`${t} (${conta(v)})`);b.type="button";b.setAttribute("aria-pressed",filtro===v);b.onclick=()=>{filtro=v;desenhar()};fl.append(b)});
  const at=el("button","at","Atualizar");at.type="button";at.onclick=carregar;fl.append(at);main.append(fl);
  // busca, período e planilha
  const bx=el("div","busca");
@@ -189,7 +190,10 @@ function desenhar(){
  main.append(bx);
  iq.oninput=()=>{busca.q=iq.value;desenhar()};id_.onchange=()=>{busca.de=id_.value;desenhar()};ia.onchange=()=>{busca.ate=ia.value;desenhar()};
  if(foco&&$(foco)){const f=$(foco);f.focus();if(f.type==="search")f.setSelectionRange(f.value.length,f.value.length)}
- if(!lista.length){main.append(el("div","vazio","Nenhum pedido aqui."));return}
+ if(!lista.length){const vz=el("div","vazio",filtro==="separar"?"Nenhum pedido pago para separar. Só entram aqui os pedidos com pagamento aprovado.":"Nenhum pedido aqui.");
+  const np=pedidos.filter(aPagar).length;
+  if(filtro==="separar"&&np){vz.append(el("br"),el("br"));const b=el("button","bt esc",`Ver ${np} ${np>1?"pedidos novos aguardando":"pedido novo aguardando"} pagamento`);b.type="button";b.onclick=()=>{filtro="pagar";desenhar()};vz.append(b)}
+  main.append(vz);return}
  const t=el("table");t.innerHTML="<thead><tr><th>Pedido</th><th>Cliente</th><th>Peças</th><th>Pagamento</th><th>Entrega</th><th>Rastreio</th><th>Ações</th></tr></thead>";
  const tb=el("tbody");lista.forEach(p=>tb.append(linha(p)));t.append(tb);main.append(t)}
 
