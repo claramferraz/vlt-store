@@ -61,7 +61,6 @@ const prender=setInterval(()=>{if(typeof sb==="undefined"||!sb)return;clearInter
 // 2. Aba "Meus dados"
 const sec=el("section");sec.id="md";sec.hidden=true;
 sec.innerHTML=`<div class="w"><a href="#colecao">← Voltar à loja</a><h2>Minha conta</h2>
-<nav class="abas" aria-label="Minha conta"><a href="#meus-pedidos">Meus pedidos</a><a href="#meus-dados" aria-current="page">Meus dados</a></nav>
 <p id="mdmsg" role="status"></p>
 <form id="mdform" novalidate hidden>
  <fieldset><legend>Dados pessoais</legend>
@@ -79,6 +78,7 @@ sec.innerHTML=`<div class="w"><a href="#colecao">← Voltar à loja</a><h2>Minha
  <div class="g2"><label>Nova senha (mínimo 8 caracteres)<span class="obr" aria-hidden="true"> *</span><input id="mds1" type="password" autocomplete="new-password" required></label>
  <label>Repita a nova senha<span class="obr" aria-hidden="true"> *</span><input id="mds2" type="password" autocomplete="new-password" required></label></div>
  <button>Trocar senha</button><p class="msgd" role="status"></p></fieldset></form>
+<button type="button" class="sec" id="mdsair" hidden>Sair da conta</button>
 </div>`;
 document.querySelector("footer").before(sec);
 const camposMd={};
@@ -94,7 +94,7 @@ function preencher(){const u=usuario,m=u.user_metadata||{},e=m.endereco||{};
 async function carregar(){
  if(typeof sb==="undefined"||!sb){$("mdmsg").textContent="Carregando...";return setTimeout(carregar,400)}
  const s=(await sb.auth.getSession()).data.session;const logado=!!s;
- ["mdform","mdemail","mdsenha"].forEach(i=>$(i).hidden=!logado);
+ ["mdform","mdemail","mdsenha","mdsair"].forEach(i=>$(i).hidden=!logado);
  if(!logado){$("mdmsg").textContent="Entre na sua conta para ver e corrigir seus dados.";if(!$("mdentrar")){const b=el("button",null,"Entrar");b.id="mdentrar";b.onclick=()=>$("bconta").click();$("mdmsg").after(b)}return}
  $("mdentrar")?.remove();$("mdmsg").textContent="Confira seus dados. Eles preenchem a sacola na hora da compra.";
  const {data}=await sb.auth.getUser();if(data?.user)usuario=data.user;preencher()}
@@ -128,11 +128,12 @@ const loja=[".hero","#colecao","#loja","#contato","#mp"];
 function rota(){const ver=location.hash==="#meus-dados";sec.hidden=!ver;
  if(ver){loja.forEach(q=>{const x=document.querySelector(q);if(x)x.hidden=true});$("sacola").classList.remove("aberta");scrollTo(0,0);carregar()}}
 addEventListener("hashchange",rota);rota();
-const mp=document.querySelector("#mp .w h2");
-if(mp&&!document.querySelector("#mp .abas")){const n=el("nav","abas");n.setAttribute("aria-label","Minha conta");n.innerHTML='<a href="#meus-pedidos" aria-current="page">Meus pedidos</a><a href="#meus-dados">Meus dados</a>';mp.after(n)}
+// O ícone de conta do topo leva para "Minha conta" quando a cliente já entrou; senão abre a janela de entrar
+const ic=$("iconta");if(ic)ic.onclick=()=>{if(typeof usuario!=="undefined"&&usuario)location.hash="#meus-dados";else $("bconta").click()};
+$("mdsair").onclick=async()=>{await sb.auth.signOut();if(typeof sessao==="function")sessao(null);location.hash="#colecao"};
 
 // atalho "Meus dados" na janela da conta
-const ir=el("a","btn sec","Meus dados");ir.href="#meus-dados";ir.id="bmd";ir.style.cssText="width:100%;text-align:center;margin-top:10px;box-sizing:border-box";ir.hidden=true;
+const ir=el("a","btn sec","Minha conta");ir.href="#meus-dados";ir.id="bmd";ir.style.cssText="width:100%;text-align:center;margin-top:10px;box-sizing:border-box";ir.hidden=true;
 ir.onclick=()=>$("conta").close();$("csair").before(ir);
 new MutationObserver(()=>ir.hidden=$("csair").hidden).observe($("csair"),{attributes:true,attributeFilter:["hidden"]});
 
